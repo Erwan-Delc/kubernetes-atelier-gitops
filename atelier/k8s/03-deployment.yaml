@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-config-secret-app
+  namespace: atelier-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: node-config-secret-app
+  template:
+    metadata:
+      labels:
+        app: node-config-secret-app
+    spec:
+      containers:
+        - name: app
+          image: atelier-node-app:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: DB_PASSWORD
+          volumeMounts:
+            - name: app-config-volume
+              mountPath: /app/config/config.json
+              subPath: config.json
+      volumes:
+        - name: app-config-volume
+          configMap:
+            name: app-config

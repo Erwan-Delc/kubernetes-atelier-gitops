@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: atelier-app
+data:
+  config.json: |
+    {
+      "message": "Message modifié sans rebuild Docker"
+    }
