@@ -6,5 +6,5 @@ metadata:
 data:
   config.json: |
     {
-      "message": "Message modifié sans rebuild Docker"
+      "message": "Message modifié depuis Git et synchronisé par ArgoCD"
     }
